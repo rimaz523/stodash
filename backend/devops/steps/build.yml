@@ -1,0 +1,48 @@
+steps:
+  - task: UseDotNet@2
+    displayName: 'Install .NET Core SDK'
+    inputs:
+      version: 10.x
+      performMultiLevelLookup: true
+      includePreviewVersions: true # Required for preview versions
+
+  - task: DotNetCoreCLI@2
+    displayName: Restore Stodash.Api
+    inputs:
+      command: 'restore'
+      projects: '**/Stodash.Api.csproj'
+      includeNuGetOrg: true
+
+  - task: DotNetCoreCLI@2
+    displayName: 'Verify no formatting errors'
+    continueOnError: true
+    inputs:
+      command: 'custom'
+      custom: 'format'
+      arguments: 'Stodash.slnx --verify-no-changes --verbosity detailed'
+
+  - task: DotNetCoreCLI@2
+    displayName: Build Stodash.Api
+    inputs:
+      command: build
+      projects: '**/Stodash.Api.csproj'
+      arguments: '--no-restore --configuration $(buildConfiguration)'
+
+  - task: DotNetCoreCLI@2
+    displayName: Test Stodash.Api
+    inputs:
+      command: test
+      projects: '**/Stodash.Api.Tests.csproj'
+      arguments: '--no-restore --configuration $(buildConfiguration)'
+
+  - task: DotNetCoreCLI@2
+    displayName: Publish Stodash.Api
+    inputs:
+      command: publish
+      projects: '**/Stodash.Api.csproj'
+      publishWebProjects: false
+      arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)/$(buildConfiguration)'
+      zipAfterPublish: true
+
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifact: Dotnet Release to  drop'
