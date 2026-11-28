@@ -7,3 +7,5 @@ variables:
     value: node-react
   - name: webAppResourceGroup
     value: stodash-app-dev-rg
+  - name: scmAllowRuleName
+    value: pipeline-agent-temp
