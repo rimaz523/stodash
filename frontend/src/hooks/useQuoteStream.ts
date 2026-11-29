@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { StreamState } from '../api/types'
+import { wsUrl } from '../lib/config'
 
 export interface LiveTrade {
   price: number
@@ -39,7 +40,7 @@ export function useQuoteStream(symbols: string[]): QuoteStreamState {
     let timer: number | undefined
 
     const connect = () => {
-      const url = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/quotes`
+      const url = wsUrl('/ws/quotes')
       const ws = new WebSocket(url)
       socketRef.current = ws
       ws.onopen = () => {

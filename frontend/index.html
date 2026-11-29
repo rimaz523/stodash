@@ -12,6 +12,8 @@
         if (localStorage.getItem('stodash.theme.v1') === 'light') document.documentElement.dataset.theme = 'light'
       } catch (e) {}
     </script>
+    <!-- Runtime settings (API base URL). public/config.js in dev; server.mjs fills it from env vars when hosted. -->
+    <script src="/config.js"></script>
   </head>
   <body>
     <div id="root"></div>

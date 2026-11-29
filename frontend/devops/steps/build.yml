@@ -25,6 +25,14 @@ steps:
     displayName: 'Build the project'
     workingDirectory: frontend
 
+  # server.mjs serves dist on App Service and writes /config.js from the API_BASE_URL app setting.
+  - task: CopyFiles@2
+    displayName: 'Add the static server to the build output'
+    inputs:
+      SourceFolder: 'frontend'
+      Contents: 'server.mjs'
+      TargetFolder: 'frontend/dist'
+
   - task: ArchiveFiles@2
     displayName: 'Zip the build output'
     inputs:

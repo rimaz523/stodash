@@ -31,20 +31,23 @@ variable "resource_groups" {
 variable "linux_webapps" {
   description = "A map of linux web apps to create."
   type = map(object({
-    stack         = string
-    stack_version = string
-    always_on     = bool
+    stack             = string
+    stack_version     = string
+    always_on         = bool
+    enable_websockets = bool
   }))
-    default = {
-        "react" = {
-      stack         = "node"
-      stack_version = "26"
-      always_on     = true
+  default = {
+    "react" = {
+      stack             = "node"
+      stack_version     = "26"
+      always_on         = true
+      enable_websockets = false
     },
     "api" = {
-      stack         = "dotnet"
-      stack_version = "10.0"
-      always_on     = true
+      stack             = "dotnet"
+      stack_version     = "10.0"
+      always_on         = true
+      enable_websockets = true
     }
-    }
+  }
 }

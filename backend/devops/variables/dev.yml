@@ -7,5 +7,8 @@ variables:
   value: dotnet-api
 - name: webAppResourceGroup
   value: stodash-app-dev-rg
+# The frontend web app allowed to call this API from the browser (CORS).
+- name: frontendOrigin
+  value: https://stodash-dev-node-react.azurewebsites.net
 - name: scmAllowRuleName
   value: pipeline-agent-temp

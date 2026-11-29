@@ -37,3 +37,8 @@ variable "always_on" {
   description = "Is the app always on?."
   type        = bool
 }
+
+variable "enable_websockets" {
+  description = "Whether to enable websockets for the app."
+  type        = bool
+}

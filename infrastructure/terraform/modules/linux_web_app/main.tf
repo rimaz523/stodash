@@ -10,9 +10,10 @@ resource "azurerm_linux_web_app" "webapp_linux" {
 
   site_config {
     always_on                         = var.always_on
-    app_command_line                  = var.stack == "node" ? "pm2 serve /home/site/wwwroot --spa --no-daemon" : null
+    app_command_line                  = var.stack == "node" ? "node /home/site/wwwroot/server.mjs" : null
     ip_restriction_default_action     = "Allow"
     scm_ip_restriction_default_action = "Deny"
+    websockets_enabled                = var.enable_websockets
 
     application_stack {
       dotnet_version = var.stack == "dotnet" ? var.stack_version : null

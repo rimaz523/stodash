@@ -180,6 +180,10 @@ frontend/e2e/                  Playwright: fixtures.ts (auto-installed mock, ope
   appsettings.json holds empty placeholders only.
 - **Watchlists are per user:** every query goes through `WatchlistService.Mine()` (filtered by `ICurrentUser.Id`).
   Keep it that way, so sign-in later only means swapping `LocalUser`.
+- **API base URL:** every fetch goes through `apiUrl()` and the WebSocket through `wsUrl()` (`lib/config.ts`). Empty means
+  same origin (the Vite proxy). On Azure, `frontend/server.mjs` (started with `node server.mjs`) serves `dist` and writes
+  `/config.js` from the `API_BASE_URL` app setting; `VITE_API_BASE_URL` is a build-time alternative. The API must list
+  the frontend origin in `Cors:Origins`.
 - Batch endpoint `/api/quotes?symbols=` skips symbols that fail instead of failing the whole request (≤20 symbols).
 - Panel/workspace state and chart prefs persist in localStorage under keys ending in `.v1`. Bump the version if
   the shape changes, and the validator falls back to defaults.

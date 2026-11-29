@@ -10,6 +10,7 @@ module "linux_web_app" {
   stack               = each.value.stack
   stack_version       = each.value.stack_version
   always_on           = each.value.always_on
+  enable_websockets   = each.value.enable_websockets
 
   depends_on = [
     module.stodash_resource_group["app"].id

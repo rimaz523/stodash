@@ -21,6 +21,7 @@ import type {
   Watchlist,
   YieldCurve,
 } from './types'
+import { apiUrl } from '../lib/config'
 
 export class ApiError extends Error {
   readonly status: number
@@ -40,7 +41,7 @@ async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
 async function request<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   let res: Response
   try {
-    res = await fetch(path, {
+    res = await fetch(apiUrl(path), {
       method,
       signal,
       headers: { Accept: 'application/json', ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
