@@ -12,3 +12,5 @@ variables:
   value: https://stodash-dev-node-react.azurewebsites.net
 - name: scmAllowRuleName
   value: pipeline-agent-temp
+- name: azureSqlServerConnectionString
+  value: '@Microsoft.KeyVault(SecretUri=https://stodash-dev-app-kv.vault.azure.net/secrets/Persistence--ConnectionString/)'
