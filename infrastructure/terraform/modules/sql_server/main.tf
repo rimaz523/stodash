@@ -33,9 +33,18 @@ resource "azurerm_mssql_database" "sql_db" {
   }
 }
 
-resource "azurerm_mssql_firewall_rule" "example" {
+resource "azurerm_mssql_firewall_rule" "allow_azure_services" {
   name             = "AllowAzureServices"
   server_id        = azurerm_mssql_server.sql_server.id
   start_ip_address = "0.0.0.0"
   end_ip_address   = "0.0.0.0"
+}
+
+resource "azurerm_mssql_firewall_rule" "whitelist_ip_addresses" {
+  for_each = toset(var.whitelist_ip_addresses_list)
+
+  name             = "web-api-${replace(each.value, ".", "-")}"
+  server_id        = azurerm_mssql_server.sql_server.id
+  start_ip_address = each.value
+  end_ip_address   = each.value
 }
