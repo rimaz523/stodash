@@ -3,3 +3,5 @@ variables:
   value: 'dev.terraform.tfstate'
 - name: subscription_id
   value: 51a010a5-fba7-4264-975c-8bf5c0451428
+- name: tenant_id
+  value: "dd8e7948-f3de-4949-8fa8-cec81e0878d8"
