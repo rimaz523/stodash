@@ -49,3 +49,8 @@ variable "ms_entra_login_object_id" {
   description = "Database server MS Entra login object id."
   type        = string
 }
+
+variable "whitelist_ip_addresses_list" {
+  description = "List of IP addresses allowed to connect to the database server."
+  type        = list(string)
+}

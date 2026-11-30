@@ -36,3 +36,16 @@ data "azurerm_service_plan" "existing_rmz_asp" {
   name                = "rimaz-dev-linux-asp"
   resource_group_name = "rimaz-app-dev-rg"
 }
+
+
+resource "azurerm_role_assignment" "key_vault_secrets_officer" {
+  count = var.kv_access_required ? 1 : 0
+
+  scope                = var.key_vault_id
+  role_definition_name = "Key Vault Secrets Officer"
+  principal_id         = azurerm_linux_web_app.webapp_linux.identity[0].principal_id
+
+  depends_on = [
+    azurerm_linux_web_app.webapp_linux
+  ]
+}
