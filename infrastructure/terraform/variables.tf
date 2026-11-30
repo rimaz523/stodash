@@ -31,23 +31,26 @@ variable "resource_groups" {
 variable "linux_webapps" {
   description = "A map of linux web apps to create."
   type = map(object({
-    stack             = string
-    stack_version     = string
-    always_on         = bool
-    enable_websockets = bool
+    stack              = string
+    stack_version      = string
+    always_on          = bool
+    enable_websockets  = bool
+    kv_access_required = bool
   }))
   default = {
     "react" = {
-      stack             = "node"
-      stack_version     = "26"
-      always_on         = true
-      enable_websockets = false
+      stack              = "node"
+      stack_version      = "26"
+      always_on          = true
+      enable_websockets  = false
+      kv_access_required = false
     },
     "api" = {
-      stack             = "dotnet"
-      stack_version     = "10.0"
-      always_on         = true
-      enable_websockets = true
+      stack              = "dotnet"
+      stack_version      = "10.0"
+      always_on          = true
+      enable_websockets  = true
+      kv_access_required = true
     }
   }
 }
@@ -82,4 +85,3 @@ variable "sql_servers" {
     }
   }
 }
-

@@ -42,3 +42,13 @@ variable "enable_websockets" {
   description = "Whether to enable websockets for the app."
   type        = bool
 }
+
+variable "key_vault_id" {
+  description = "The id of the key vault to use for the app."
+  type        = string
+}
+
+variable "kv_access_required" {
+  description = "Whether the app requires access to the key vault."
+  type        = bool
+}
