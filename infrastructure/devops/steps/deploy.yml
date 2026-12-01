@@ -1,9 +1,6 @@
 parameters:
 - name : applyChanges
 
-variables:
-- group: 'terrraform-vars'
-
 steps:
 - download: current
   artifact: drop
