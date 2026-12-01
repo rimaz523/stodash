@@ -45,6 +45,9 @@ steps:
     runAzLogin: true
     workingDirectory: '$(Pipeline.Workspace)/drop/terraform/'
     publishPlanResults: 'terraform.tfplan'
+  env:
+    # Secret library variables aren't exposed to tasks automatically; map them explicitly.
+    TF_VAR_cloudflare_api_token: $(cloudflare_api_token)
 
 - task: TerraformCLI@1
   displayName: 'Terraform Apply'
@@ -54,3 +57,5 @@ steps:
     environmentServiceName: '$(azure-connection)'
     runAzLogin: true
     workingDirectory: '$(Pipeline.Workspace)/drop/terraform/'
+  env:
+    TF_VAR_cloudflare_api_token: $(cloudflare_api_token)

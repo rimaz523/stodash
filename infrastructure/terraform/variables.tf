@@ -101,9 +101,9 @@ variable "sql_servers" {
 }
 
 variable "cloudflare_api_token" {
-  description = "Cloudflare API token for managing DNS records."
+  description = "Cloudflare API token for managing DNS records. Set via TF_VAR_cloudflare_api_token (pipeline) or dev.tfvars (local)."
   type        = string
-  default     = "#{cloudflare_api_token}#"
+  sensitive   = true
 }
 
 variable "cloudflare_zone_id" {
