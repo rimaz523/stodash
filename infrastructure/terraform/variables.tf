@@ -55,6 +55,20 @@ variable "linux_webapps" {
   }
 }
 
+variable "web_app_ssl_domains" {
+  description = "Custom domain and ssl bindings for the hosted web apps"
+  type = map(object({
+    web_app_key = string
+    ssl_state   = string
+  }))
+  default = {
+    "stodash.com" = {
+      web_app_key = "react"
+      ssl_state   = "SniEnabled"
+    }
+  }
+}
+
 variable "key_vaults" {
   description = "create key vault resources"
   type = map(object({
@@ -82,6 +96,45 @@ variable "sql_servers" {
       sku                      = "Basic"
       ms_entra_login_username  = "rimazmohommed523_gmail.com#EXT#@rimazmohommed523gmail.onmicrosoft.com"
       ms_entra_login_object_id = "3207c7da-5eed-46eb-abd3-1deb49b95e1e"
+    }
+  }
+}
+
+variable "cloudflare_api_token" {
+  description = "Cloudflare API token for managing DNS records. Set via TF_VAR_cloudflare_api_token (pipeline) or dev.tfvars (local)."
+  type        = string
+  sensitive   = true
+}
+
+variable "cloudflare_zone_id" {
+  description = "Cloudflare Zone ID for the domain."
+  type        = string
+  default     = "#{cloudflare_zone_id}#"
+}
+
+variable "cloudflare_dns_records" {
+  description = "A map of DNS records to create in Cloudflare."
+  type = map(object({
+    type               = string
+    content            = string
+    ttl                = number
+    proxied            = bool
+    is_private_routing = bool
+  }))
+  default = {
+    "stodash.com" = {
+      type               = "A"
+      content            = "20.211.64.11"
+      ttl                = 1
+      proxied            = true
+      is_private_routing = true
+    },
+    "asuid.stodash.com" = {
+      type               = "TXT"
+      content            = "4478094BBCDBF22B783EB860D4662C91078573D61C55EE486B9D1D6D15FE072A"
+      ttl                = 120
+      proxied            = false
+      is_private_routing = true
     }
   }
 }

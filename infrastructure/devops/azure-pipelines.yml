@@ -13,6 +13,7 @@ trigger:
 variables:
   - template: 'variables/service-connections.yml'
   - template: 'variables/build.yml'
+  - group: 'terrraform-vars'
 
 pool:
   vmImage: '$(buildVmImage)'

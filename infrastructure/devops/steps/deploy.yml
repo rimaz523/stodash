@@ -30,6 +30,26 @@ steps:
       az account set --subscription "Rimaz" &&
       echo "##vso[task.setvariable variable=ARM_ACCESS_KEY]$(az storage account keys list -g stodash-admin-rg -n stodashadminstore --query [0].value -o tsv)"
 
+# Fails fast with a clear reason if the library secret didn't come through. Never prints the value.
+- pwsh: |
+    $t = $env:CF_TOKEN
+    if ([string]::IsNullOrEmpty($t)) {
+      Write-Host "##vso[task.logissue type=error]cloudflare_api_token is EMPTY. Re-enter its value in the 'terrraform-vars' library group and save."
+      exit 1
+    }
+    if ($t.StartsWith('$' + '(')) {
+      Write-Host "##vso[task.logissue type=error]cloudflare_api_token is NOT DEFINED for this run. Check the variable name in the library group and the group's pipeline permissions."
+      exit 1
+    }
+    if ($t -notmatch '^[A-Za-z0-9_-]+$') {
+      Write-Host "##vso[task.logissue type=error]cloudflare_api_token has invalid characters (a space, newline or quote?). Re-paste it without whitespace."
+      exit 1
+    }
+    Write-Host "cloudflare_api_token is set ($($t.Length) characters)."
+  displayName: 'Check Cloudflare token'
+  env:
+    CF_TOKEN: $(cloudflare_api_token)
+
 - task: TerraformCLI@1
   displayName: 'Initialize Terraform'
   inputs:
@@ -45,12 +65,17 @@ steps:
     runAzLogin: true
     workingDirectory: '$(Pipeline.Workspace)/drop/terraform/'
     publishPlanResults: 'terraform.tfplan'
+  env:
+    # Secret library variables aren't exposed to tasks automatically; map them explicitly.
+    TF_VAR_cloudflare_api_token: $(cloudflare_api_token)
 
-- task: TerraformCLI@1
-  displayName: 'Terraform Apply'
-  condition: ${{ eq(parameters.applyChanges, true) }}
-  inputs:
-    command: 'apply'
-    environmentServiceName: '$(azure-connection)'
-    runAzLogin: true
-    workingDirectory: '$(Pipeline.Workspace)/drop/terraform/'
+- ${{ if eq(parameters.applyChanges, true) }}:
+  - task: TerraformCLI@1
+    displayName: 'Terraform Apply'
+    inputs:
+      command: 'apply'
+      environmentServiceName: '$(azure-connection)'
+      runAzLogin: true
+      workingDirectory: '$(Pipeline.Workspace)/drop/terraform/'
+    env:
+      TF_VAR_cloudflare_api_token: $(cloudflare_api_token)
