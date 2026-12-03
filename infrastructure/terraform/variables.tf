@@ -65,6 +65,10 @@ variable "web_app_ssl_domains" {
     "stodash.com" = {
       web_app_key = "react"
       ssl_state   = "SniEnabled"
+    },
+    "api.stodash.com" = {
+      web_app_key = "api"
+      ssl_state   = "SniEnabled"
     }
   }
 }
@@ -130,6 +134,20 @@ variable "cloudflare_dns_records" {
       is_private_routing = true
     },
     "asuid.stodash.com" = {
+      type               = "TXT"
+      content            = "4478094BBCDBF22B783EB860D4662C91078573D61C55EE486B9D1D6D15FE072A"
+      ttl                = 120
+      proxied            = false
+      is_private_routing = true
+    },
+    "api" = {
+      type               = "CNAME"
+      content            = "stodash-dev-dotnet-api.azurewebsites.net"
+      ttl                = 1
+      proxied            = true
+      is_private_routing = true
+    },
+    "asuid.api" = {
       type               = "TXT"
       content            = "4478094BBCDBF22B783EB860D4662C91078573D61C55EE486B9D1D6D15FE072A"
       ttl                = 120

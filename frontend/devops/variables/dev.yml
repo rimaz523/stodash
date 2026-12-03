@@ -9,6 +9,6 @@ variables:
     value: stodash-app-dev-rg
   # The backend web app the browser calls (read at runtime by server.mjs, no rebuild needed to change it).
   - name: apiBaseUrl
-    value: https://stodash-dev-dotnet-api.azurewebsites.net
+    value: https://api.stodash.com
   - name: scmAllowRuleName
     value: pipeline-agent-temp
