@@ -1,7 +1,7 @@
 // Production static server for the built frontend (Azure Web App, Linux, Node stack). No dependencies.
 // Deployed next to index.html (the pipeline copies it into dist) and started with `node server.mjs`.
 //
-//   API_BASE_URL   The backend's URL, e.g. https://stodash-dev-dotnet-api.azurewebsites.net (App Setting).
+//   API_BASE_URL   The backend's URL, e.g. https:/api.stodash.com (App Setting).
 //                  Empty or unset means the same origin as the page.
 //   PORT           Set by App Service; defaults to 8080.
 //
